@@ -90,7 +90,7 @@ done
 
 echo "== 6. Platform criteria files =="
 cr_fail=0
-for c in c4-competitive c4-bounty sherlock-competitive sherlock-bounty cantina immunefi; do
+for c in c4-competitive c4-bounty sherlock-competitive sherlock-audit-engine sherlock-bounty cantina immunefi; do
   [ -f "references/criteria/$c.md" ] || { fail "missing references/criteria/$c.md"; cr_fail=1; }
 done
 [ $cr_fail -eq 0 ] && ok "all 6 criteria files present"

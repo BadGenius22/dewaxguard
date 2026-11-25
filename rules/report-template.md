@@ -151,3 +151,4 @@ Write the impact number in dollars or percent first, then in one plain sentence 
 - [ ] Every Recommendation has a fix sentence + diff + result sentence.
 - [ ] Zero banned-jargon words from `rules/plain-english-style.md` survive without a one-sentence definition.
 - [ ] No sentence is longer than 25 words.
+- [ ] Every coverage or limits line names concrete parameter ranges for each test or fuzz suite (token decimals, price range, fee range, actors), not a qualitative label such as "fixture-shaped". Read the suite's setup before writing the line.

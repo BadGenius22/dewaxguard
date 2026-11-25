@@ -19,6 +19,7 @@ Every finding MUST be tagged with one of:
 | `semi-trusted-role` | Trigger is a semi-trusted actor (operator, keeper, oracle relayer) acting within stated trust assumption | **−1 severity tier** (per severity-matrix.md downgrade modifier) |
 | `compromised-key` | Exploit chain's precondition includes a leaked / phished / compromised private key (victim user EOA, admin, or operator) | **REJECT** — auto-invalidator on virtually every bug-bounty program; surface as Informational at most, no PoC / bug-validator spend |
 | `uneconomic-grief` | Trigger IS permissionless and the victim IS involuntary, but the attacker's **unrecoverable** cost meets or exceeds the quantified victim harm — griefing that costs the griefer more than the grief | **Cap at Low** (per `rules/severity-matrix.md` → Grief economics). Do NOT reject: the underlying defect is usually real and belongs in the QA/Low bundle |
+| `consented-exposure` | Trigger IS permissionless, but the loss is a transfer the victim's own standing instruction allowed (its posted price, its limit, its approval scope, its slippage bound), and the "loss" exists only against a counterfactual in which the victim's later action landed first | **Cap at Informational.** Report as a design note. Does NOT apply when the attacker changes the reference the bound is evaluated against (sandwich, oracle or pool-price manipulation), or when the victim had no call that removes the exposure in the same block: those stay `permissionless` |
 
 ---
 
@@ -36,6 +37,14 @@ An actor-gated framing of a bug that *also* has an honest-actor form is a strict
 Watch for the two framings that most often manufacture a false dependency:
 - **"Depends on how tightly the admin configured the guard/cap/bound."** Re-ask at the *center* of the legal config range, not its edges. If the bug is present at ordinary settings, the admin is not a precondition.
 - **"Only manifests when the inputs sit at opposite extremes."** Extreme-input framings import whoever controls those extremes as an actor. Re-ask with all inputs mid-range and honest.
+
+---
+
+### Gate R-0b: Who authorized the transfer, and against what is the loss measured
+
+If Gate R-0 shows the same loss with every actor honest (ordinary flow produces it), ask two more questions. Did the value move at a price or inside a limit the victim itself set? Is the loss measured against a counterfactual ("had the victim's update landed first"), not against the victim's balance before the attack? Two YES answers → tag `consented-exposure` and state the exit the victim had. A proof of the mechanism, however exact, does not change this tag.
+
+> **Origin (OLO, Sherlock Audit Engine 2026-11)**: a fully proved "third-party fill makes the maker's reprice revert" finding was Dismissed as self-directed exposure: the fill was authorized, cancel stayed open, and no fill-relative reprice was promised.
 
 ---
 
@@ -128,7 +137,7 @@ Every finding written by an agent MUST include:
 ```markdown
 ## Finding [{PREFIX}-N]: Title
 ...
-**Realism Filter**: permissionless | admin-trust | design-choice | unreachable-precondition | semi-trusted-role | compromised-key | uneconomic-grief
+**Realism Filter**: permissionless | consented-exposure | admin-trust | design-choice | unreachable-precondition | semi-trusted-role | compromised-key | uneconomic-grief
 **Filter Reason**: [1-line explanation of why this tag applies]
 **Trigger Actor**: [specific role or "any user"]
 ...
@@ -185,4 +194,4 @@ By making the filter first-class:
 - **Phase 1 (recon)**: Read `CLAUDE.md` realism-filter section, write to `{SCRATCHPAD}/realism-filter.md` for downstream agents
 - **Phase 3 (breadth) + Phase 4b (depth)**: Pass `realism-filter.md` as required input to every agent prompt
 - **Phase 5d (bug validator)**: Apply the filter before severity-decision-tree
-- **Phase 6 (report)**: Findings tagged `admin-trust` go to ADDITIONAL_LEADS; `design-choice` go to /dev/null; `permissionless` go to main report; `semi-trusted-role` go to main report at -1 severity
+- **Phase 6 (report)**: Findings tagged `admin-trust` go to ADDITIONAL_LEADS; `design-choice` go to /dev/null; `permissionless` go to main report; `consented-exposure` go to Informational; `semi-trusted-role` go to main report at -1 severity

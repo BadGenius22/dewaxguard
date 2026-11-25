@@ -82,3 +82,14 @@ fuzz campaign. Read `rules/execution-policy.md` before any target execution.
 Do not import Fizz installers, Echidna/Medusa campaigns, automatic coverage runs
 or auto-confirmation rules. Learning-only sessions can write property designs
 and analyse existing tests without compiling or executing the target.
+
+## Triage of a failing invariant or fuzz campaign
+
+Before a campaign failure is called a lead, in this order:
+
+1. Rebuild the shrunk sequence as a plain replay test and confirm it reproduces, with every invariant asserted after the last call.
+2. Find the first call that sets the violation; read the revert selector or the differing value.
+3. Decide MODEL or PROTOCOL: does a documented limit explain it (an account cap, an allowance, the contract's real token balance, a lock)? If yes, encode the limit in the model and re-run the replay. A pass closes it as a model gap.
+4. Only a failure that survives step 3 is a lead.
+
+Model rules: bound every modelled token push by the contract's real token balance (credit that is not backed, such as flash credit, cannot be withdrawn past it), and every modelled credit by the documented account cap. Cap shrinking effort on long campaigns so triage starts within minutes, not hours.

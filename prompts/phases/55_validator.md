@@ -25,7 +25,7 @@ For every VERIFIED finding (verdict = CONFIRMED in `verify_*.md`), apply the pla
 
 > "If we submit this finding to {platform}, will the judges ACCEPT / REJECT / mark DUPLICATE / OUT_OF_SCOPE / QA?"
 
-Detect the target platform from `{{PROJECT_ROOT}}/CLAUDE.md` (if it has a `Platform:` line) or from `{{SCRATCHPAD}}/CONTEST_FAQ.md`. If neither names a platform, default to running against ALL: Code4rena, Sherlock, Cantina, Immunefi, HackenProof.
+Detect the target platform from `{{PROJECT_ROOT}}/CLAUDE.md` (if it has a `Platform:` line) or from `{{SCRATCHPAD}}/CONTEST_FAQ.md`. If neither names a platform, default to running against ALL: Code4rena, Sherlock, Cantina, Immunefi, HackenProof. A Sherlock **Audit Engine** engagement (it ships a `statements.json` and counts an Issues Ratio) is judged by `references/criteria/sherlock-audit-engine.md`, not `sherlock-competitive.md`; it is ratio-gated.
 
 ### Gate sequence per finding
 
@@ -139,6 +139,7 @@ Read `{{SKILL_ROOT}}/rules/realism-filter.md`. Apply the per-platform default:
 
 - **Code4rena Competitive**: REJECTS admin-trust findings (severity floor Info)
 - **Sherlock Bug Bounty**: ACCEPTS admin-trust at −1 tier
+- **Sherlock Audit Engine**: REJECTS admin-trust and `consented-exposure`; apply tests T1-T3 of `sherlock-audit-engine.md`
 - **Cantina**: depends on contest rules
 - **Immunefi**: depends on program scope
 - **HackenProof**: depends on contest rules
@@ -179,6 +180,8 @@ Predicted verdict mapping:
 - Gate 1a REJECT: REJECT regardless of score
 - duplicate detection match (V12 + Kuprum + prior audits): DUPLICATE
 - out-of-scope per CLAUDE.md: OUT_OF_SCOPE
+
+**Binding REJECT (ratio-gated platforms).** On a platform where a rejected submission lowers the researcher's standing (an acceptance ratio, a penalty, a strike), a score < 40 or a Gate 1a REJECT is a hard no-submit. Further work on that finding is allowed only if it targets the recorded blocker: state the blocker, state what new fact would remove it, and re-run the validator on the new version. A better proof, a larger PoC or more measured numbers do not change the score unless they change the blocker. Record in the summary: `REJECT stands — blocker: {text}`.
 
 ### Output
 

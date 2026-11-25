@@ -1,5 +1,23 @@
 # DewaxGuard Changelog
 
+## [1.34.2] - 2026-11-25
+
+Post-audit improvements from the OLO v1 Core Sherlock Audit Engine contest
+(`improve/proposals/2026-11-25-olo-audit-engine-postmortem.md`). No new detection
+methodology; recall is deferred until the contest results are public.
+
+- Validator: a score under 40 or a Gate 1a REJECT is a binding no-submit on
+  ratio-gated platforms; rework must target the recorded blocker.
+- New `references/criteria/sherlock-audit-engine.md` (statements authority, Issues
+  Ratio and resubmit cost, Info pot rule, true-finding tests T1-T3). Wired into the
+  validator's platform detection, SKILL.md and `scripts/selfcheck.sh`.
+- Realism filter: new value `consented-exposure` (cap Informational) and Gate R-0b.
+  Excludes cases where the attacker moves the reference a bound is checked against.
+- Verify phase: pre-PoC statement gate for engagements with a statements file.
+- `references/invariant-provenance.md`: triage order for failing invariant or fuzz
+  campaigns, and two model rules (real token balance, account cap).
+- Report template self-check: coverage lines must name concrete parameter ranges.
+
 ## [1.34.1] - 2026-10-02
 
 - Removed the fixed execution-environment requirement. Authorized targeted PoCs

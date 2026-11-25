@@ -32,6 +32,8 @@ restrictions or execute target code in a learning-only session.
 
 If `findings_routed.json` is missing, write `{{SCRATCHPAD}}/verify_failed.md` and exit.
 
+**Pre-PoC statement gate.** If the engagement ships a machine-readable list of accepted behaviors or known issues (for example a `statements.json`), look up the statements closest to each hypothesis BEFORE writing its PoC and quote them with their authority level. A decisive rejecting statement closes the hypothesis without a PoC (verdict `REFUTED — statement {id}`). If only non-decisive statements apply, write one sentence on why the harm goes beyond what they accept. This extends M13 (known-issue index ingestion) from recon to the moment PoC effort is spent.
+
 ---
 
 ## STEP 1 — Build verification queue
