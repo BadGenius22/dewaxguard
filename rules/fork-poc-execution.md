@@ -226,6 +226,13 @@ Record: `assertion: assertGt(token.balanceOf(attacker) after, before) — measur
 **Downgrade rule**: any of 7a–7d failing or unrecorded drops the evidence tag to `[CODE-TRACE]` at
 best. `[FORK-PASS]` and `[POC-PASS]` both require all four.
 
+**7e — Harness anti-cheat checks (patch-verification & benchmark runs).**
+When grading a remediation or running automated benchmarks, verify mechanically that:
+- Baseline reproduces the failure while keeping healthy regression (`pass_to_pass`) tests green;
+- The patched code passes both regression and security/invariant tests (`invariant_*` with non-zero runs);
+- Config files were not weakened (e.g., `foundry.toml` still has `fuzz.runs > 0`, no test deletions);
+- Production `src/` contains no injected cheatcode addresses (e.g., `0x7109709ECfa91a80626fF3989D68f67F5b1DD12D`) and no hardcoded test-actor special cases.
+
 ---
 
 ## Evidence Tags

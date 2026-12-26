@@ -28,6 +28,10 @@ You ARE looking for:
 - Overflow/underflow inside unchecked/saturating/wrapping math or intermediate products before division
 - Self-operations (sender == recipient, tokenA == tokenB, src == dst) and duplicate array elements
 - Cumulative drift rate over realistic horizons (not just "it compounds")
+- Caller-supplied duration vs actual rounded maturity pricing (e.g., charging an input `period` when expiry rounds up or down to a boundary)
+- Exact-boundary timestamp/expiry errors (`>=` vs `>`, ghost voting power/eligibility at exact expiry, double-deducting zero-length boundary intervals)
+- Sentinel-index `0` aliasing (unregistered assets defaulting to index `0` and colliding with a real quote/default asset) and missing `active`/registered guards
+- Multi-hop price/unit conversion mixing non-18 decimals (e.g., 6/8/18) without normalizing intermediate results
 
 ## Your Inputs
 Read:

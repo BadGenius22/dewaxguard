@@ -27,6 +27,10 @@ You ARE looking for:
 - Lifecycle violations: re-initialization, skipped state transitions, actions allowed in terminal/paused states, unrecoverable deadlocks
 - Broken invariant enforcement where a claimed guarantee in `protocol-model.md` is not enforced at all writers
 - Cross-function ordering bugs where Function A assumes Function B already ran (or vice versa)
+- Op-polarity traps where disabling/pausing an asset or module blocks risk-reducing exits (`withdraw`, `repay`) or liquidations alongside risk-increasing ops (`deposit`, `borrow`)
+- Cross-mode hash/ID namespace collisions where distinct flows write to the same `mapping(bytes32 => ...)` without a domain/type tag in the hash preimage
+- Stateful data-structure and queue-pointer corruption: linked-list revisits or stale sort order after updates, premature reward-cursor advancement skipping unfinished streams, lazy-reset/Fenwick structures leaving stale non-power-of-2 slots after full exit, multi-pointer FIFO rewind double-counting, and head-of-line DoS from blocklisted/reverting receivers
+- Removed-token/module teardown gaps that strand accrued user rewards or forget to checkpoint existing balances before removal
 
 ## Your Inputs
 Read:

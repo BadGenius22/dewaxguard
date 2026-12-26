@@ -40,6 +40,7 @@ For each `abi.encodePacked`:
 1. **Hash collision**: `encodePacked(string, string)` — two dynamic types concatenated without length prefix. `("ab","c")` == `("a","bc")`
 2. If used for signatures, mappings, or access control — exploitable
 3. Fix: use `abi.encode` (length-prefixed) instead
+4. **Cross-mode ID collisions**: even with `abi.encode`, verify every `keccak256(...)` used as a `mapping(bytes32 => ...)` key includes a mode/type tag when multiple flows share the same map
 
 ### D) Unchecked Blocks
 ```bash
@@ -79,6 +80,14 @@ For upgradeable contracts:
 1. Are storage gaps properly sized?
 2. After upgrade, do new variables collide with existing storage?
 3. Is `_disableInitializers()` called in constructors?
+
+### H) Memory-Copy Storage Mutation No-Ops
+```bash
+grep -rn "memory [a-zA-Z0-9_]\+ = " --include="*.sol" | grep -v test
+```
+For each struct loaded into `memory` from a storage mapping/array:
+1. Check whether any field is reassigned (`s.field = ...`) without writing the struct back to storage (`map[key] = s;`).
+2. Compare against sibling setters — a missing `storage` keyword turns a config/risk-bound update into a silent no-op while still emitting its event.
 
 ---
 

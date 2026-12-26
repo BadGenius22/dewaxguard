@@ -27,6 +27,12 @@ You ARE looking for:
 - Unaccounted dust, rounding direction favoring withdrawers/attackers over the pool, or trapped residuals
 - Deposit/redeem/withdraw/liquidate conservation breaks (inflows vs outflows vs liabilities)
 - Value-outflow sites lacking real-balance checks or relying on manipulable balanceOf/reserves
+- Empty-pool / zero-share yield streaming (same-block capture by first depositor) and retroactive vesting of unsolicited direct transfers computed from raw `balanceOf(this) - totalDeposited` instead of tracked snapshots
+- Multi-bucket custody isolation breaks where a surplus-sync, sweep, or post-hook reads raw `balanceOf(this)` across shared pool reserves, escrowed bids, fees, or deposits belonging to another module/pool
+- Async in-flight asset conservation across all three transitions: dispatch (TVL dip enabling cheap mints), settlement (forgetting to decrement `inFlight` causing double-counted TVL), and failure/refund
+- Deposit-fee self-recapture (fee entering `balanceOf(this)` before `totalAssets()` pricing), pre-fee slippage checks allowing exit-fee spikes, and gross-vs-net liability deductions on exit
+- Per-token vs aggregate USD liquidity locking (aggregate checks letting LPs/swaps drain the specific payout token backing locked liabilities)
+- Transferable reward-bearing share tokens skipping reward-index sync in `transfer`/`_update`, and reward-token removal dropping unaccrued/unclaimed balances for existing stakers
 
 ## Your Inputs
 Read:

@@ -68,6 +68,7 @@ One sentence stating the fix, a code diff, then one sentence stating what the fi
 >  }
 > ```
 > After this change, only a transaction signed by the current admin can change the admin.
+> **Counter-invariant (Medium+):** name the opposing safety property this fix must NOT weaken (e.g., "unblocking withdrawals on a disabled asset must NOT drop `enabled`/bound checks on `deposit` or `borrow`; checking per-token reserves must NOT break aggregate solvency").
 
 ### Precondition Analysis (if PARTIAL or REFUTED)
 **Missing Precondition**: What blocks this attack today, in plain words.

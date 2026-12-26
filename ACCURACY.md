@@ -55,6 +55,15 @@ As of v1.22.0 the corpus is **8 benchmarks across 5 of 6 language trees** (3 EVM
 2. **Never edit a ground truth to match agent output.** Oracles are corrected only when the code is independently re-read and the oracle is *wrong* (the v1.21.0 Sui fix: the claimed race is impossible on Sui; the real fund-lock bug was added). Every correction carries an `_oracle_review` note. Coaching the metric is a banned anti-pattern.
 3. **Report the caveats with the number.** Toy contracts, single breadth pass; as of v1.22.0 only the C/C++ tree is unmeasured (Aptos + Stellar benchmarks added). A recall number is meaningless without its corpus.
 
+### Target bar for expanding the benchmark suite
+Single-contract benchmarks quickly saturate. New evaluation tasks should aim for:
+- **Multi-contract scale** (8–12 contracts where 60%+ is normal RBAC/config/router/lens plumbing);
+- **Zero-hint scope prompts** describing architecture and accounting conventions without listing bug symptoms;
+- **Paired verification**: healthy regression tests (`pass_to_pass`), exploit tests (`fail_to_pass`), and one consolidated stateful invariant fuzzer (`invariant_*`) running offline and deterministically without `via_ir`;
+- **Negative remediation probes**: verify naive over-corrections (weakening a global guard instead of splitting strict vs. unwind paths) still fail.
+
+Keep any commercial/private eval corpora strictly out of this public repository so evaluations stay uncontaminated.
+
 ## If you want higher real-world accuracy on a given audit
 - Run `thorough` mode (adds the 5 attacker-framing agents + Nemesis + full verification).
 - Provide docs (`docs:{url}`) so the docs-intent map can both raise recall and kill "intended-behavior" false positives.

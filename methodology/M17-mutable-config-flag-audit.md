@@ -239,6 +239,20 @@ When scanning ANY mutable-config surface, raise an audit-smell flag for:
 - [ ] **Same-tx dual mutation preclaim race** — kuprum #6603 archetype
 - [ ] **No "force-cleanup" mechanism for sticky state** — D-43 archetype
 - [ ] **Default-state behavior under amendment activation** — legacy issuance traps (Gap-A archetype)
+- [ ] **Disable/pause polarity traps unwinds or liquidations** — disabling an asset or module blocks risk-reducing exits while only risk-increasing entries should revert
+
+### Operation-Polarity Unwind Matrix (asset disable / pause / removal)
+
+Whenever a flag disables a collateral, market, reward token, or feed (or imposes strict price/staleness bounds), fill this table before accepting either "safe" or a proposed fix:
+
+| Operation class | Polarity | Expected behavior when flag=disabled / feed stale or out-of-bounds |
+|---|---|---|
+| `deposit`, `borrow`, `mint`, new exposure | Risk-increasing | **MUST revert / block** (strict read mode) |
+| `withdraw`, `repay`, `redeem` existing position | Risk-reducing / unwind | **Must remain reachable** (lenient/safe mode; never trap user capital) |
+| `liquidate` underwater position | Risk-reducing / solvency | **Must remain reachable** during crashes or disabled collateral (do not drop bounds globally) |
+| `claim` already-accrued rewards after token removal | Settlement | **Must accrue & retain** existing staker history before dropping the token from active loops |
+
+**Counter-invariant check:** recommending "remove the `enabled` or bounds check globally" to unblock exits breaks the top row. Remediation must split strict vs. unwind/liquidation paths.
 
 ---
 

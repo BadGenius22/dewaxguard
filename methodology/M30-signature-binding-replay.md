@@ -70,6 +70,17 @@ For EVERY signature/auth artifact, tabulate **what the signed preimage actually 
 
 ---
 
+## Cross-Mode Hash / ID Namespace Collisions (non-signature extension)
+
+Domain separation fails the same way for **unsigned** hash-keyed state maps (`mapping(bytes32 => ...)`) written by two or more flows (for example, standard vs. optimistic governance proposals, market vs. limit orders, or different claim types):
+
+1. Grep every `keccak256(abi.encode(...))` / `hash*` helper whose output keys a storage mapping or replay set.
+2. List **all** entry points/modes that insert into or consume that mapping.
+3. Verify the preimage commits to a **mode/domain tag** (e.g., `bool isSpecial`, enum variant, or contract+type prefix) whenever two modes enforce different delays, roles, quorums, or lifecycle rules.
+4. Test whether creating an entry in mode A blocks, overwrites, or executes under mode B's weaker rules.
+
+---
+
 ## Anti-patterns (FP gates)
 
 - Single-signer, single-tx, nonce-bound canonical signatures with full domain separation are replay-safe — don't flag.

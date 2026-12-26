@@ -86,6 +86,9 @@ Deleting a parent SLE's aggregate field drives count to 0, but child SLEs with d
 ### Variant C: Version-counter desync
 Aggregate version incremented per-batch, per-entity version per-item; cross-reading creates stale reads.
 
+### Variant D: Aggregate-vs-per-token liquidity & multi-bucket custody
+A multi-asset vault, options desk, or pool hub checks **aggregate** USD liquidity (or raw `balanceOf(this)`) instead of the **specific token bucket** backing a locked liability or separate escrow. Outflows (LP exits, swaps, surplus sweeps, post-hooks) pass the aggregate gate while draining another pool's escrow or the exact payout token owed to active claims. Check every shared-custody sweep and every multi-asset exit path per token and per logical bucket.
+
 ## Anti-patterns
 
 - **Don't confuse SYNC_GAP with staleness bugs**. Staleness = "read returns old value"; SYNC_GAP = "aggregate says clean but per-entity is dirty".

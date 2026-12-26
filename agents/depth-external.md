@@ -26,6 +26,8 @@ You ARE looking for:
 - Reentrancy and cross-contract read-only reentrancy via callbacks, hooks, ERC-777/ERC-1155/ERC-721 receivers, or CPIs
 - Periphery/router/integrator mismatches: slippage/deadline gaps, approval leaks, unexpected caller or msg.value handling, stale external pool/market assumptions
 - Trust assumptions on external protocol liquidity, pause state, upgrades, or admin parameters (distinguish real exploit from design-accepted external illiquidity per `rules/realism-filter.md`)
+- Missing strict-vs-lenient oracle read separation: risk-increasing ops (`deposit`, `borrow`, `mint`) must enforce `enabled`, staleness, and price bounds, while risk-reducing unwinds (`withdraw`, `repay`) and liquidations need a safe mode so a crash, stale feed, or collateral disable does not trap funds or block liquidation (never fix trapped exits by dropping strict bounds globally)
+- Cached external feed metadata going stale after feed replacement (e.g., `decimals()` changed on swap), missing quote-asset special cases (no spot market entry for the unit-of-account asset), and unnormalized multi-hop external price conversions
 
 ## Your Inputs
 Read:
