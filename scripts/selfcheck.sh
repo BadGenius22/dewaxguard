@@ -93,7 +93,7 @@ cr_fail=0
 for c in c4-competitive c4-bounty sherlock-competitive sherlock-audit-engine sherlock-bounty cantina immunefi; do
   [ -f "references/criteria/$c.md" ] || { fail "missing references/criteria/$c.md"; cr_fail=1; }
 done
-[ $cr_fail -eq 0 ] && ok "all 6 criteria files present"
+[ $cr_fail -eq 0 ] && ok "all 7 criteria files present"
 
 echo "== 7. Script syntax =="
 sc_fail=0
@@ -216,6 +216,13 @@ if python3 scripts/check_scan_records.py; then
 else
   fail "scan receipt artifact checks failed"
 fi
+
+echo "== 16. Depth agent definitions =="
+da_fail=0
+for da in token-flow state-trace edge-case external lowlevel runtime; do
+  [ -f "agents/depth-$da.md" ] || { fail "missing agents/depth-$da.md"; da_fail=1; }
+done
+[ $da_fail -eq 0 ] && ok "all 6 depth agent definitions present"
 
 echo
 if [ $FAIL -eq 0 ]; then

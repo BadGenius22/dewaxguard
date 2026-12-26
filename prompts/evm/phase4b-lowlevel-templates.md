@@ -27,10 +27,10 @@ For each assembly block:
 grep -rn "uint128\|uint96\|uint64\|uint32\|uint16\|uint8\|int128\|int64" --include="*.sol" | grep -v test
 ```
 For each narrowing conversion:
-1. Solidity ≥0.8 reverts on explicit narrowing if value overflows — **but only for explicit casts**
-2. `abi.decode` with wrong types does NOT revert — it silently truncates/reinterprets
-3. Signed-to-unsigned: `int256(-1)` cast to `uint256` = `type(uint256).max`
-4. Downcast in unchecked blocks: `unchecked { uint128(x) }` silently truncates
+1. **Explicit narrowing casts silently truncate** in Solidity ≥0.8 — they do **not** revert on overflow, whether inside or outside `unchecked` (e.g., `uint128(uint256(type(uint128).max) + 1) == 0`). Safe narrowing requires an explicit bounds check or a helper such as `SafeCast`
+2. **`abi.decode` has no runtime type tags**: Solidity ≥0.8 reverts on malformed lengths, invalid enum values, or dirty higher-order bits for narrower static types (e.g., `uint8`, `bool`, `address`), but silently reinterprets compatible full-word layouts (e.g., `uint256` ↔ `int256` ↔ `bytes32`) or mismatched field order
+3. **Signed-to-unsigned / unsigned-to-signed**: `uint256(int256(-1))` = `type(uint256).max` (bit reinterpretation, no revert); narrowing signed casts keep the lower bits and reinterpret the sign bit
+4. **`unchecked` only disables arithmetic overflow/underflow checks** — explicit downcasts truncate identically inside and outside `unchecked` blocks
 
 ### C) abi.encode / abi.encodePacked Collisions
 ```bash

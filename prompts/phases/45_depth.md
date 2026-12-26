@@ -98,10 +98,10 @@ Substitute per agent:
 
 | AGENT_NAME | AGENT_DEF_PATH | AGENT_SHORT | DEPTH_TAG_PREFIX |
 |------------|---------------|-------------|------------------|
-| depth-token-flow | agents/depth-token-flow.md *(if missing, use methodology in `references/attack-vectors/`)* | token_flow | DTF |
-| depth-state-trace | agents/depth-state-trace.md *(if missing, generalist — use shared-rules.md)* | state_trace | DST |
-| depth-edge-case | agents/depth-edge-case.md *(if missing, generalist)* | edge_case | DEC |
-| depth-external | agents/depth-external.md *(if missing, generalist)* | external | DEX |
+| depth-token-flow | agents/depth-token-flow.md | token_flow | DTF |
+| depth-state-trace | agents/depth-state-trace.md | state_trace | DST |
+| depth-edge-case | agents/depth-edge-case.md | edge_case | DEC |
+| depth-external | agents/depth-external.md | external | DEX |
 | depth-lowlevel | agents/depth-lowlevel.md | lowlevel | DLL |
 | depth-runtime | agents/depth-runtime.md | runtime | DRT |
 

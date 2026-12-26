@@ -16,7 +16,7 @@ So "make this skill 100% accurate" is not an achievable target. What **is** achi
 ### Recall maximizers (find more real bugs)
 - **8 core + 5 attacker-framing breadth agents** with different lenses — diversity beats a single pass.
 - **6 depth agents + Nemesis cross-feed** (thorough) — re-interrogate breadth output, hunt cross-lens seams.
-- **25 cross-audit methodology templates (M-03…M-30)**, now **auto-selected by trigger frontmatter** (`scripts/match_methodologies.sh`) so the relevant lens fires from code evidence, not memory.
+- **27 cross-audit methodology templates (M-03…M-32)**, now **auto-selected by trigger frontmatter** (`scripts/match_methodologies.sh`) so the relevant lens fires from code evidence, not memory.
 - **Post-audit Phase A retrospective gate** — every audit closes only after a recall/precision comparison vs ground truth, so misses become methodology fixes (the loop that turns a 0%-recall event into M-30 + three template extensions).
 
 ### Precision maximizers (drop false positives)
