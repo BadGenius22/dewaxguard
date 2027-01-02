@@ -60,3 +60,7 @@ Before breadth, identify the upstream base and `git diff` the fork against the *
 ## 8. Layer-2 execution quirks (verify the harness models the target chain)
 
 - **`block.number` on Arbitrum returns the L1 block, not the L2 block.** For L2-block semantics use `ArbSys(0x64).arbBlockNumber()`. Any logic — or PoC harness — that treats `block.number` as the L2 height (rate windows, TWAP intervals, deadline checks) is reading the wrong clock. In a fork PoC, `vm.roll` moves `block.number`; if the target reads `ArbSys`, `vm.roll` has no effect and you must mock the precompile at `0x64` instead. Confirm which the contract reads before trusting any timing-dependent PoC result. (`block.timestamp` is L2 wall-clock on Arbitrum and behaves normally — the trap is specifically the block *number*.)
+
+## 9. OpenZeppelin `AccessManager` v5 role-admin defaults
+
+- **`setRoleAdmin` silently defaults to `ADMIN_ROLE` (and its execution delay) unless explicitly overridden in deploy/handoff scripts.** Meanwhile, `setRoleGuardian` only grants permission to *cancel* scheduled operations — it cannot revoke role membership. Whenever a fast-response admin role is wired with 0-delay undo/unpause authority over a partially-trusted operational role, verify whether deploy/handoff scripts also set that fast role as the operational role's role-admin; otherwise the operational role remains irrevocable for the full `ADMIN_ROLE` delay and can override recovery.

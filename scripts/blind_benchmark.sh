@@ -34,7 +34,10 @@ done
 mkdir -p "$OUT"
 
 # Derive benchmark path list from manifest (id -> path), filtered by IDS if given.
-mapfile -t ROWS < <(python3 - "$SKILL/benchmarks/manifest.json" "${IDS[@]:-}" <<'PY'
+ROWS=()
+while IFS= read -r row; do
+  [ -n "$row" ] && ROWS+=("$row")
+done < <(python3 - "$SKILL/benchmarks/manifest.json" "${IDS[@]:-}" <<'PY'
 import json, sys
 mf = json.load(open(sys.argv[1]))
 want = set(a for a in sys.argv[2:] if a)

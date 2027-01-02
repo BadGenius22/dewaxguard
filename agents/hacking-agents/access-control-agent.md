@@ -26,6 +26,8 @@ Apply the methodology below to whichever language is in scope, substituting the 
 
 **Escalate privileges.** Find routes where role A grants role B to itself. Chain grant/revoke paths. Find upgrade/amendment paths that bypass timelock or governance. Trigger role renouncement that leaves the system unrecoverable.
 
+**Verify recovery and revocation symmetry in deploy/init/handoff scripts.** Whenever an operational role R can act with delay `D_act` and a fast-response recovery role F can undo or override R with delay `D_undo <= D_act`, trace who is R's role-admin and what delay `D_revoke` gates revoking R. If revocation silently defaults to a slower root admin (`D_revoke > D_undo`), a compromised R can repeatedly override F for the entire revocation window.
+
 **Exploit confused deputies.** When contract/module A calls contract/module B with A's privileges, trigger that path to make A act on your behalf. For C++ ledgers: Batch inner tx applied with outer's auth context, Delegate-submitted tx with grantor's auth, Sponsor-cosigned tx with sponsor's privileges.
 
 **Abuse delegatecall/proxy** (EVM) / **abuse CPI with wrong signer** (Solana) / **abuse capability forgery** (Move) / **abuse wrapper account resolution** (C++ ledger). Substitute the language.

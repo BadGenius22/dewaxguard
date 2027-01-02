@@ -75,7 +75,7 @@ def check_driver(root, base):
 
 def main():
     with tempfile.TemporaryDirectory(prefix="dewaxguard-receipts-") as temporary:
-        base = Path(temporary)
+        base = Path(temporary).resolve()
         root = base / "protocol"
         (root / "src").mkdir(parents=True)
         (root / "script").mkdir()

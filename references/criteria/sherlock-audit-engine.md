@@ -24,7 +24,7 @@ A statement that the code contradicts decides nothing. A statement never sets or
 
 ## True-finding tests (apply ALL before drafting)
 
-> Observed 2026-11, n = 1 verdict from one lead judge. Treat as strong guidance, not as rules.
+> Observed 2026-11 to 2027-01, n = 2 verdicts from lead judges. Treat as strong guidance, not as rules.
 
 | Test | Question | Fails when |
 | --- | --- | --- |
@@ -41,6 +41,8 @@ A finding that passes none of T1 to T3 is REJECT, whatever the quality of its pr
 - **Reported values** (events, views) count only when the system's own code acts on them.
 - **Design decisions** count only when the harm reaches Low.
 - **DoS**: funds locked for more than a week, or a time-sensitive function hit, is Medium; both is High; a permanent lock is Critical.
+- **Known-issue matching vs. severity non-piggybacking**: Known status requires matching **both** root cause and impact — a novel root cause and attack path is `Not known` even when a downstream impact slice overlaps a disclosed known issue. Conversely, the disclosed known-issue consequence does **not** independently raise the novel finding's severity; severity is judged strictly on the incremental non-known impact (e.g., a 48h recovery disruption requiring admin intervention without a week-long lock or additional undisclosed loss is Low).
+- **In-scope deploy-script wiring for partially-trusted roles**: When deployment scripts are in scope and the engagement's trust model classifies operational roles as partially trusted (not fully trusted), omitted role-admin or revocation wiring that defeats a higher-trust role's immediate recovery guarantee is a True Finding (passes T2 Promise) and In Scope.
 - A coded PoC is required for High and Critical and strongly recommended for Medium. Report only results that were run.
 
 ## Pre-submission checklist

@@ -1,5 +1,16 @@
 # DewaxGuard Changelog
 
+## [1.34.3] - 2027-01-02
+
+Post-verdict calibration from a Sherlock Audit Engine engagement (1/1 submitted finding Accepted as Low, High confidence across all 5 judging dimensions; recall deferred until full contest results publish).
+
+- `references/criteria/sherlock-audit-engine.md`: updated to `n = 2` lead-judge verdicts; codified known-issue matching vs. severity non-piggybacking (novel root cause + attack path is Not known despite overlapping downstream impact, while disclosed known-issue consequences do not independently lift severity) and in-scope deploy-script wiring for partially-trusted operational roles.
+- `rules/realism-filter.md`: narrowed Step 0 `compromised-key` auto-reject to carve out partially-trusted operational roles whose containment or revocation boundary is explicitly broken by code or in-scope deploy wiring (routes to `semi-trusted-role` instead of hard REJECT).
+- `agents/hacking-agents/access-control-agent.md`: added generic HOW check for recovery-vs-revocation delay symmetry in deploy/init/handoff scripts.
+- `platform-quirks/solidity.md`: added §9 documenting OpenZeppelin `AccessManager` v5 silent `ADMIN_ROLE` default for `setRoleAdmin` vs `setRoleGuardian` scope.
+- `MEMORY.md` & `LEARNED_INDEX.md`: recorded Phase A retrospective row (100% precision 1/1, recall deferred).
+- `scripts/blind_benchmark.sh` & `scripts/check_scan_records.py`: fixed macOS portability (replaced bash 4+ `mapfile` with bash 3.2-compatible `read` loop; resolved temp dir symlink `/var` → `/private/var`) so `scripts/selfcheck.sh` passes 16/16 on both macOS and Linux.
+
 ## [1.34.2] - 2026-11-25
 
 Post-audit improvements from the OLO v1 Core Sherlock Audit Engine contest

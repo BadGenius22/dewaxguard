@@ -17,7 +17,7 @@ Every finding MUST be tagged with one of:
 | `design-choice` | Behavior is documented as intentional in protocol docs, README, or sponsor clarifications (covered by `docs-intent-map.md`) | **REJECT** — do not include in report |
 | `unreachable-precondition` | Trigger requires a state combination that cannot occur in any realistic deployment | **REJECT** unless reachability is proven |
 | `semi-trusted-role` | Trigger is a semi-trusted actor (operator, keeper, oracle relayer) acting within stated trust assumption | **−1 severity tier** (per severity-matrix.md downgrade modifier) |
-| `compromised-key` | Exploit chain's precondition includes a leaked / phished / compromised private key (victim user EOA, admin, or operator) | **REJECT** — auto-invalidator on virtually every bug-bounty program; surface as Informational at most, no PoC / bug-validator spend |
+| `compromised-key` | Exploit chain's precondition includes a leaked / phished / compromised private key (victim user EOA or fully-trusted admin; or any key on a bug-bounty program) | **REJECT** — auto-invalidator on virtually every bug-bounty program; surface as Informational at most, no PoC / bug-validator spend. **Carve-out**: when a contest/engagement trust model explicitly classifies an operational role (pauser, guardian, keeper, solver) as partially trusted / blast-radius-contained and code or in-scope deploy wiring breaks its containment or revocation boundary, route to `semi-trusted-role` instead |
 | `uneconomic-grief` | Trigger IS permissionless and the victim IS involuntary, but the attacker's **unrecoverable** cost meets or exceeds the quantified victim harm — griefing that costs the griefer more than the grief | **Cap at Low** (per `rules/severity-matrix.md` → Grief economics). Do NOT reject: the underlying defect is usually real and belongs in the QA/Low bundle |
 | `consented-exposure` | Trigger IS permissionless, but the loss is a transfer the victim's own standing instruction allowed (its posted price, its limit, its approval scope, its slippage bound), and the "loss" exists only against a counterfactual in which the victim's later action landed first | **Cap at Informational.** Report as a design note. Does NOT apply when the attacker changes the reference the bound is evaluated against (sandwich, oracle or pool-price manipulation), or when the victim had no call that removes the exposure in the same block: those stay `permissionless` |
 
@@ -54,8 +54,12 @@ For each candidate finding, walk in order (Gate R-0 above must already have pass
 
 ```
 0. Does the exploit chain REQUIRE a compromised / leaked / phished private key
-   (victim user EOA, admin, or operator) as a precondition?
-   YES → tag = compromised-key → REJECT (Informational at most). Auto-invalidator on
+   (victim user EOA or fully-trusted admin; or any key on a bug-bounty program) as a precondition?
+   YES → unless the engagement trust model explicitly scopes an operational role
+         (pauser, guardian, keeper, solver) as partially trusted and code/deploy wiring
+         breaks its containment or revocation guarantee (in which case continue to step 4
+         as `semi-trusted-role`):
+         tag = compromised-key → REJECT (Informational at most). Auto-invalidator on
          virtually every bug-bounty program; do NOT spend a PoC / bug-validator pass.
    NO  → continue
 
